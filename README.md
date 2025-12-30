@@ -35,7 +35,7 @@ This is the frontend for the Spur AI Live Chat Agent take-home assignment. It pr
 
 ### Environment Variables
 
-- The frontend expects the backend API to be available at `http://localhost:3000` by default. You can change this in `src/services/chatApi.ts` or use a `.env` file if needed.
+- VITE_API_BASE_URL=http://localhost:3000
 
 ## Project Structure
 
@@ -49,6 +49,7 @@ This is the frontend for the Spur AI Live Chat Agent take-home assignment. It pr
 ## Architecture Overview
 
 - **State Management:** Chat state and session logic are encapsulated in a custom React hook (`useChatSession`).
+- The session ID returned by the backend is persisted in localStorage to restore chat history on reload.
 - **UI:** All styling is done with Tailwind CSS utility classes for consistency and maintainability.
 - **Error Handling:** The app uses an ErrorBoundary for robust error UX and displays user-friendly error messages.
 - **Accessibility:** The UI uses semantic HTML, ARIA attributes, and keyboard navigation best practices.
@@ -58,6 +59,23 @@ This is the frontend for the Spur AI Live Chat Agent take-home assignment. It pr
 - The user types a message and sends it to the backend via the chat API.
 - The backend responds with an AI-generated reply and a session ID.
 - The frontend displays the conversation, manages session state, and handles loading/errors.
+
+### Backend API Contract
+
+The frontend communicates with the backend via:
+
+POST /chat/message  
+Payload:
+{
+"message": string,
+"sessionId"?: string
+}
+
+Response:
+{
+"reply": string,
+"sessionId": string
+}
 
 ## Customization
 
@@ -69,7 +87,7 @@ This is the frontend for the Spur AI Live Chat Agent take-home assignment. It pr
 - Add end-to-end and unit tests for all components and hooks
 - Add mobile PWA support and push notifications
 - Add user avatars and message timestamps
-- Add support for file uploads and rich media
+- Add support for rich message types (links, quick replies) to better mirror real support chat UX
 - Further accessibility and performance optimizations
 
 ## License
