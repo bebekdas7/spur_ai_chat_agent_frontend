@@ -1,0 +1,70 @@
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(32px, 6vw, 96px);
+  overflow: hidden;
+}
+
+.app-background {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 120% at 0% 0%, rgba(59, 130, 246, 0.16), transparent 55%),
+    radial-gradient(100% 120% at 100% 0%, rgba(236, 72, 153, 0.12), transparent 45%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.1), rgba(148, 163, 184, 0.05));
+  filter: blur(0px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-main {
+  position: relative;
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  width: min(1100px, 100%);
+  z-index: 1;
+}
+
+@media (min-width: 900px) {
+  .app-main {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+  }
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 20px);
+  text-align: left;
+}
+
+.app-badge {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.app-header p {
+  margin: 0;
+  max-width: 38ch;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  color: rgba(15, 23, 42, 0.72);
+  line-height: 1.7;
+}
