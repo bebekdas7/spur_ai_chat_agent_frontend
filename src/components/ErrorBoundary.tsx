@@ -10,10 +10,6 @@ interface ErrorBoundaryState {
   error: Error | null;
 }
 
-/**
- * ErrorBoundary catches rendering errors in its child component tree.
- * Displays a fallback UI and logs errors for production robustness.
- */
 export class ErrorBoundary extends Component<
   ErrorBoundaryProps,
   ErrorBoundaryState
@@ -25,12 +21,6 @@ export class ErrorBoundary extends Component<
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return { hasError: true, error };
-  }
-
-  componentDidCatch(error: Error, info: any) {
-    // Log error to monitoring service if needed
-    // eslint-disable-next-line no-console
-    console.error("ErrorBoundary caught an error:", error, info);
   }
 
   render() {

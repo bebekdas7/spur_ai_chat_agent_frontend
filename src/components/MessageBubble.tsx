@@ -2,8 +2,8 @@ import type { ChatMessage } from "../types/chat";
 
 /**
  * MessageBubble displays a single chat message.
- * @param sender - Who sent the message (user or ai)
- * @param content - The message content
+ * @param sender
+ * @param content
  */
 export function MessageBubble({ sender, content }: ChatMessage) {
   const isUser = sender === "user";

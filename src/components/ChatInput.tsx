@@ -1,29 +1,15 @@
 import { useState, type KeyboardEvent } from "react";
-
-/**
- * Props for ChatInput component.
- * @property onSend - Callback to send a message string.
- * @property disabled - Whether the input is disabled.
- */
 interface ChatInputProps {
-  /** Callback to send a message string. */
   onSend: (message: string) => void;
-  /** Whether the input is disabled. */
   disabled?: boolean;
 }
 
-/**
- * ChatInput component for entering and sending chat messages.
- */
 export function ChatInput({ onSend, disabled }: ChatInputProps) {
   const [value, setValue] = useState("");
   const MAX_LENGTH = 500;
   const currentLength = value.length;
   const isOverLimit = currentLength > MAX_LENGTH;
 
-  /**
-   * Handle sending the message if not empty.
-   */
   function handleSend() {
     const trimmed = value.trim();
     if (!trimmed || isOverLimit) {
@@ -33,9 +19,6 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
     setValue("");
   }
 
-  /**
-   * Handle Enter key to send message, Shift+Enter for newline.
-   */
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();

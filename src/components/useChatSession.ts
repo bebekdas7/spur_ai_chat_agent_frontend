@@ -20,7 +20,7 @@ export function useChatSession() {
   const [error, setError] = useState<string | null>(null);
   const sessionIdRef = useRef<string | null>(localStorage.getItem("sessionId"));
 
-  // Load history on mount
+  // Load history 
   useEffect(() => {
     if (!sessionIdRef.current) return;
     fetchHistory(sessionIdRef.current)
